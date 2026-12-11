@@ -17,3 +17,9 @@
 ## المحتوى
 
 نص الآيات العثماني من [Tanzil Project](https://tanzil.net/). إشعار الحقوق وشروط إعادة الاستخدام موجودين في أول `src/main/resources/ayahs.tsv`. الرسائل وقفات تحريرية بالمصري. لتحديثها، عدّل `content/reflections.txt` وشغّل `python3 content/build-catalog.py path/to/tanzil-uthmani.txt` باستخدام نسخة Tanzil النصية المرقّمة.
+
+## المساهمة والترخيص
+
+لو حابب تساهم، اعمل Fork وابعت Pull Request. دمج التعديلات في `main` يتطلب مراجعة مالك الكود.
+
+الكود مرخّص بترخيص [MIT](LICENSE). نص الآيات المضمّن يخضع لشروط [Tanzil](https://tanzil.net/docs/Text_License)، وإشعار حقوقه موجود داخل ملف البيانات.
