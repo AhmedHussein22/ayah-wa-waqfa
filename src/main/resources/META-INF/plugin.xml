@@ -1,0 +1,24 @@
+<idea-plugin>
+    <id>dev.ayahwaqfa.androidstudio</id>
+    <name>Ayah Wa Waqfa</name>
+    <vendor>Ahmed Hussein</vendor>
+    <description><![CDATA[
+      Quran verse reminders with short Egyptian Arabic reflections.<br/>
+      آية عشوائية من القرآن ووقفة قصيرة بالمصري، من جوّه Android Studio.
+      اضغط «رجّعلي الآية دي بكرة» عشان ترجع مع أول تذكير مستحق.
+      <br/>نص الآيات من <a href="https://tanzil.net/">Tanzil Project</a>.
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="dev.ayahwaqfa.StartOnProjectOpen"/>
+        <notificationGroup id="آية ووقفة" displayType="BALLOON"/>
+        <applicationConfigurable id="dev.ayahwaqfa.settings" parentId="tools"
+                                 displayName="آية ووقفة" instance="dev.ayahwaqfa.ReminderSettings"/>
+    </extensions>
+    <actions>
+        <action id="dev.ayahwaqfa.ShowNow" class="dev.ayahwaqfa.ShowNow"
+                text="اعرض آية الآن" description="اعرض آية عشوائية ووقفة قصيرة">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
