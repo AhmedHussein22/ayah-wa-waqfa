@@ -1,8 +1,10 @@
 package dev.ayahwaqfa
 
+import com.intellij.notification.Notification
 import com.intellij.notification.NotificationAction
 import com.intellij.notification.NotificationGroupManager
 import com.intellij.notification.NotificationType
+import com.intellij.notification.impl.NotificationFullContent
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.application.EDT
 import com.intellij.openapi.components.Service
@@ -69,9 +71,9 @@ internal class ReminderService(private val scope: CoroutineScope) : Disposable {
         val surah = StringUtil.escapeXmlEntities(ayah.surah)
         val reflection = StringUtil.escapeXmlEntities(ayah.reflection)
         val number = ayah.id.substringAfter(':').map { ('٠'.code + it.digitToInt()).toChar() }.joinToString("")
-        val content = "<div dir='rtl'>﴿$text﴾<br>$surah · $number<br><br><b>وقفة مع الآية</b><br>$reflection</div>"
+        val content = "<div dir='rtl' align='right'>﴿$text﴾<br>$surah · $number<br><b>وقفة مع الآية</b><br>$reflection</div>"
         val group = NotificationGroupManager.getInstance().getNotificationGroup("آية ووقفة")
-        group.createNotification("آية ووقفة", content, NotificationType.INFORMATION)
+        AyahNotification(content)
             .addAction(NotificationAction.createSimpleExpiring("رجّعلي الآية دي بكرة") {
                 store.schedule(rules.tomorrow(ayah.id, Clock.systemDefaultZone()))
                 group.createNotification(
@@ -83,6 +85,9 @@ internal class ReminderService(private val scope: CoroutineScope) : Disposable {
 
     override fun dispose() { timer?.cancel() }
 }
+
+private class AyahNotification(content: String) :
+    Notification("آية ووقفة", "آية ووقفة", content, NotificationType.INFORMATION), NotificationFullContent
 
 internal class StartOnProjectOpen : ProjectActivity {
     override suspend fun execute(project: Project) {
